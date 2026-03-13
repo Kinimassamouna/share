@@ -1,0 +1,66 @@
+.profile-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff0f5;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.profile-photo img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    object-fit: cover;
+    border: 3px solid #f8bbd0;
+}
+
+#fichier_user input, #fichier_user textarea, #fichier_user select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+#fichier_user button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #f8bbd0;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#fichier_user button:hover {
+    background: #f48fb1;
+}
+
+/* Notifications girly */
+.notification {
+    animation: slideIn 0.5s ease, fadeOut 0.5s ease 2.5s;
+    opacity: 1;
+}
+
+.notification.success {
+    background-color: #f48fb1;
+}
+
+.notification.error {
+    background-color: #e57373;
+}
+
+.notification.info {
+    background-color: #ba68c8;
+}
+
+@keyframes slideIn {
+    0% { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}

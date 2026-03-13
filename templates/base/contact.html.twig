@@ -1,0 +1,117 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contacts{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('contacts') }}
+    <style>
+        body {
+            background: #fff0f5; /* rose pastel */
+            font-family: 'Poppins', sans-serif;
+        }
+        h1 {
+            color: #f48fb1;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+        .table {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .table th {
+            background: #f8bbd0;
+            color: white;
+        }
+        .table td {
+            background: #ffe4ec;
+            color: #333;
+            vertical-align: middle;
+        }
+        .table-hover tbody tr:hover td {
+            background: #f48fb1;
+            color: white;
+            transition: 0.3s;
+        }
+        .table-responsive {
+            margin-bottom: 2rem;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <h1 class="text-center display-4">Contacts</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 bg-white p-4 rounded shadow-sm">
+
+            <div class="mb-3 text-end">
+                <a href="{{ path('contacts_ajouter') }}" class="btn btn-girly">Ajouter un contact</a>
+            </div>
+
+            <div class="table-responsive">
+                <table id="contacts-table" class="table table-hover text-center">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Sujet</th>
+                            <th>Email</th>
+                            <th>Date d'envoi</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for contact in contacts | sort((a, b) => b.dateEnvoi <=> a.dateEnvoi) %}
+                            <tr class="{{ cycle(['table-primary', 'table-secondary'], loop.index0) }}">
+                                <td>{{ contact.nom|capitalize }}</td>
+                                <td>{{ contact.sujet|capitalize }}</td>
+                                <td>{{ contact.email|lower }}</td>
+                                <td>{{ contact.dateEnvoi|date("d-m-Y à H:i") }}</td>
+
+                                <td>
+                                    <a href="{{ path('contacts_modifier', {'id': contact.id}) }}"
+                                       class="btn btn-girly btn-sm me-1">
+                                        Modifier
+                                    </a>
+
+                                    <form method="post"
+                                          action="{{ path('contacts_supprimer', {'id': contact.id}) }}"
+                                          style="display:inline-block"
+                                          onsubmit="return confirm('Voulez-vous vraiment supprimer ce contact ?');">
+                                        <button type="submit" class="btn btn-girly btn-sm me-1">
+                                            Supprimer
+                                        </button>
+                                    </form>
+
+                                    <a href="{{ path('contacts_partager', {'id': contact.id}) }}"
+                                       class="btn btn-girly btn-sm me-1">
+                                        Partager un fichier
+                                    </a>
+
+                                    <a href="{{ path('contacts_message', {'id': contact.id}) }}"
+                                       class="btn btn-girly btn-sm">
+                                        Envoyer un message
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center">Aucun contact trouvé.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('contacts') }}
+{% endblock %}

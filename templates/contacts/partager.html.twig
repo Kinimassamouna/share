@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Partager un fichier{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">Partager un fichier</h1>
+
+    <div class="card shadow p-4">
+
+        <p>
+            Vous partagez un fichier avec :
+            <strong>{{ contact.nom }}</strong>
+            ({{ contact.email }})
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label">Choisir un fichier</label>
+                <input type="file" name="fichier" class="form-control">
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                <a href="{{ path('contacts_index') }}" class="btn btn-secondary">
+                    Retour
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Envoyer le fichier
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

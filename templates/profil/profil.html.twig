@@ -1,0 +1,194 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil 💖{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('app') }}
+    <style>
+        body {
+            background: #fff0f5; /* rose pastel */
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+        }
+
+        h1, h2 {
+            color: #f48fb1;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: #ffe4ec;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-photo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #f48fb1;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .profile-photo img:hover {
+            transform: scale(1.05);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .btn {
+            background-color: #f48fb1;
+            color: white;
+            border-radius: 25px;
+            padding: 8px 20px;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #e91e63;
+            color: white;
+        }
+
+        table {
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        table th {
+            background: #f48fb1;
+            color: white;
+            text-align: center;
+        }
+
+        table td {
+            text-align: center;
+        }
+
+        /* File preview input styling */
+        input[type="file"] {
+            border: 2px dashed #f48fb1;
+            border-radius: 15px;
+            padding: 15px;
+            background: #fff0f5;
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            background: #ffe4ec;
+        }
+
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">Profil de {{ user.nom }} {{ user.prenom }}</h1>
+
+    <!-- Informations utilisateur -->
+    <div class="card mb-4 p-3">
+        <p><strong>Email :</strong> {{ user.email }}</p>
+        <p><strong>Nom :</strong> {{ user.nom }}</p>
+        <p><strong>Prénom :</strong> {{ user.prenom }}</p>
+        <p><strong>Date d'inscription :</strong> {{ user.dateInscription|date('d/m/Y H:i') }}</p>
+        <p><strong>Rôle :</strong> {{ user.roles|join(', ') }}</p>
+    </div>
+
+    <!-- Ajouter un fichier -->
+    <h2 class="text-center mt-4 mb-3">Ajouter un fichier</h2>
+
+    <div class="profile-container">
+        <!-- Prévisualisation du fichier uploadé -->
+        <div class="profile-photo mb-3">
+            <img id="file-preview" src="{{ asset('images/default-avatar.png') }}" alt="Aperçu fichier">
+        </div>
+
+        {{ form_start(form, {'attr': {'id': 'fichier_user', 'enctype':'multipart/form-data'}}) }}
+            <div class="form-group">
+                {{ form_row(form.fichier) }}
+            </div>
+            <div class="form-group">
+                {{ form_row(form.scategories) }}
+            </div>
+            <div class="form-group text-center">
+                {{ form_row(form.ajouter) }}
+            </div>
+        {{ form_end(form) }}
+    </div>
+
+    <!-- Fichiers téléchargés -->
+    <h2 class="text-center mt-5 mb-3">Fichiers téléchargés</h2>
+
+    {% if fichiers is empty %}
+        <p class="text-center">Aucun fichier téléchargé pour le moment.</p>
+    {% else %}
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Nom original</th>
+                    <th>Nom serveur</th>
+                    <th>Date d'envoi</th>
+                    <th>Extension</th>
+                    <th>Taille (octets)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fichier in fichiers %}
+                    <tr>
+                        <td>{{ fichier.nomOriginal }}</td>
+                        <td>{{ fichier.nomServeur }}</td>
+                        <td>{{ fichier.dateEnvoi|date('d/m/Y H:i') }}</td>
+                        <td>{{ fichier.extension }}</td>
+                        <td>{{ fichier.taille }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('app') }}
+
+    <script>
+        // Affichage de l'aperçu du fichier uploadé
+        const fileInput = document.querySelector('#fichier_user input[type="file"]');
+        const preview = document.querySelector('#file-preview');
+
+        if (fileInput) {
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        preview.src = reader.result;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,215 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Chat 💖{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('chat') }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #fff0f5; /* rose pastel */
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* Chat area */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f48fb1;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chat-title i {
+            margin-right: 10px;
+        }
+
+        .online-count {
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+        }
+
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background: #2ecc71;
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.7; }
+        }
+
+        .messages-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #fff0f5;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 70%;
+            animation: fadeIn 0.3s ease;
+            word-wrap: break-word;
+        }
+
+        .message.moi {
+            background: #f48fb1;
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.autre {
+            background: white;
+            border: 1px solid #f48fb1;
+        }
+
+        .message-input-container {
+            display: flex;
+            padding: 15px;
+            background: #ffe4ec;
+            border-top: 1px solid #f48fb1;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid #f48fb1;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .message-input:focus {
+            border-color: #e91e63;
+        }
+
+        .send-button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .send-button:hover {
+            background: #d81b60;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar girly */
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .messages-container::-webkit-scrollbar-thumb {
+            background: #f48fb1;
+            border-radius: 3px;
+        }
+        .messages-container::-webkit-scrollbar-track {
+            background: #ffe4ec;
+        }
+
+        .chat-header a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="main-container">
+
+    <div class="chat-container"
+         data-user-id="{{ app.user.id|default('anonyme') }}"
+         data-user-name="{{ app.user.email|default('Anonyme') }}">
+
+        <div class="chat-header">
+            <div class="chat-title">
+                <i class="fas fa-comment-dots"></i> Discussion Générale
+            </div>
+
+            <div style="display:flex; gap:12px; align-items:center;">
+                <a href="{{ path('chat_messages_stats', { min: 2 }) }}"
+                   target="_blank"
+                   style="color:white; text-decoration:none; font-size:0.9em; padding:6px 10px; border:1px solid rgba(255,255,255,0.6); border-radius:12px;">
+                    <i class="fas fa-chart-bar"></i> Stats (min 2)
+                </a>
+
+                <div class="online-count">
+                    <span class="online-dot"></span>
+                    Utilisateurs en ligne: <span id="onlineCount">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+            <!-- Messages chargés via JavaScript -->
+        </div>
+
+        <form id="chat-form" class="message-input-container">
+            <input type="text"
+                   id="message-input"
+                   class="message-input"
+                   placeholder="Écrivez votre message..."
+                   maxlength="500">
+            <button type="submit" class="send-button" id="envoyer">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('chat') }}
+
+    <script>
+        window.chatConfig = {
+            currentUser: {
+                id: "{{ app.user.id|default('anonyme') }}",
+                name: "{{ app.user.email|default('Anonyme') }}",
+                avatarColor: '#e91e63'
+            }
+        };
+    </script>
+{% endblock %}

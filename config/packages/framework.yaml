@@ -1,0 +1,19 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    session: true
+
+    # Force Symfony à générer des URLs en HTTPS (évite Mixed Content)
+    assets:
+        base_path: '/share'
+
+    # Si ton hébergeur utilise un proxy HTTPS → obligé !
+    trusted_proxies: '127.0.0.1, REMOTE_ADDR'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto']
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

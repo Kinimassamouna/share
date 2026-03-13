@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une sous-catégorie{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Modifier la sous-catégorie</h1>
+
+    {{ form_start(sousCategorieForm) }}
+        {{ form_row(sousCategorieForm.nom) }}
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-primary">Modifier</button>
+        </div>
+    {{ form_end(sousCategorieForm) }}
+</div>
+{% endblock %}

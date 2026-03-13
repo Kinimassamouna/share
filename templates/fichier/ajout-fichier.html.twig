@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ parent() }} Ajout fichier
+{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 text-primary">
+
+            <h1 class="text-center text-primary mt-4 pt-4 display-1 fw-bold">
+                Ajouter un fichier
+            </h1>
+
+            {{ form_start(form) }}
+            
+            {{ form_row(form.fichier) }}
+            {{ form_row(form.nomOriginal) }}
+            {{ form_row(form.nomServeur) }}
+            {{ form_row(form.dateEnvoi) }}
+            {{ form_row(form.extension) }}
+            {{ form_row(form.taille) }}
+            {{ form_row(form.user) }}
+
+            <div class="table-responsive mt-4">
+                <table class="table">
+                    {% set lastCategorieId = null %}
+
+                    {# Parcours des choix de scategories #}
+                    {% for scategorie in scategories %}
+                        {% if lastCategorieId != scategorie.categorie.id %}
+                            {% set lastCategorieId = scategorie.categorie.id %}
+                            <tr>
+                                <td class="text-primary fw-bold" colspan="2">
+                                    {{ scategorie.categorie.libelle }}
+                                </td>
+                            </tr>
+                        {% endif %}
+
+                        <tr>
+                            <td class="text-primary">
+                                - {{ scategorie.numero }} {{ scategorie.libelle }}
+                            </td>
+                            <td class="text-primary">
+                                {# Affichage du checkbox Symfony correctement pour chaque scategorie #}
+                                {{ form_widget(form.scategories[loop.index0]) }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            {{ form_row(form.ajouter) }}
+
+            {{ form_end(form) }}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
