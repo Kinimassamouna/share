@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Changer le statut{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="text-primary">
+        Changer le statut de {{ user.nom | upper }} {{ user.prenom | capitalize }}
+    </h1>
+
+    <p>Statut actuel : <strong>{{ user.statutActuel }}</strong></p>
+
+    <form method="POST" action="{{ path('admin_changer_statut', {'id': user.id}) }}">
+        <div class="mb-3">
+            <label class="form-label">Nouveau statut</label>
+            <select name="statut" class="form-select">
+                <option value="actif">Actif</option>
+                <option value="suspendu">Suspendu</option>
+                <option value="desactive">Désactivé</option>
+                <option value="periode_essai">Période d'essai</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            Confirmer le changement
+        </button>
+        <a href="{{ path('admin_utilisateurs') }}" class="btn btn-secondary">
+            Annuler
+        </a>
+    </form>
+</div>
+{% endblock %}

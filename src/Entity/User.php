@@ -65,6 +65,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Message::class, mappedBy: 'author')]
     private Collection $messages;
 
+    #[ORM\Column(length: 255)]
+    private ?string $Statut_Actuel = null;
+
+    /**
+     * @var Collection<int, StatutUtilisateur>
+     */
+    #[ORM\OneToMany(targetEntity: StatutUtilisateur::class, mappedBy: 'utilisateur')]
+    private Collection $statutUtilisateurs;
+
     public function __construct()
     {
         $this->fichiers = new ArrayCollection();
@@ -74,6 +83,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->userAccepte = new ArrayCollection();
         $this->dateInscription = new \DateTime(); // Initialisation ici
         $this->messages = new ArrayCollection();
+        $this->statutUtilisateurs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -325,5 +335,47 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getHeader(){
         return array('Nom', 'Prénom', 'Email');
+    }
+
+    public function getStatutActuel(): ?string
+    {
+        return $this->Statut_Actuel;
+    }
+
+    public function setStatutActuel(string $Statut_Actuel): static
+    {
+        $this->Statut_Actuel = $Statut_Actuel;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, StatutUtilisateur>
+     */
+    public function getStatutUtilisateurs(): Collection
+    {
+        return $this->statutUtilisateurs;
+    }
+
+    public function addStatutUtilisateur(StatutUtilisateur $statutUtilisateur): static
+    {
+        if (!$this->statutUtilisateurs->contains($statutUtilisateur)) {
+            $this->statutUtilisateurs->add($statutUtilisateur);
+            $statutUtilisateur->setUtilisateur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStatutUtilisateur(StatutUtilisateur $statutUtilisateur): static
+    {
+        if ($this->statutUtilisateurs->removeElement($statutUtilisateur)) {
+            // set the owning side to null (unless already changed)
+            if ($statutUtilisateur->getUtilisateur() === $this) {
+                $statutUtilisateur->setUtilisateur(null);
+            }
+        }
+
+        return $this;
     }
 }

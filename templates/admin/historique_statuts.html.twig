@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Historique de {{ user.nom }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="text-primary">
+        Historique de {{ user.nom | upper }} {{ user.prenom | capitalize }}
+    </h1>
+
+    <p>Statut actuel : 
+        <strong>{{ user.statutActuel }}</strong>
+    </p>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Statut</th>
+                <th>Date de changement</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for statut in historique %}
+            <tr>
+                <td>
+                    {% if statut.statut == 'actif' %}
+                        <span class="badge bg-success">Actif</span>
+                    {% elseif statut.statut == 'suspendu' %}
+                        <span class="badge bg-warning">Suspendu</span>
+                    {% elseif statut.statut == 'desactive' %}
+                        <span class="badge bg-danger">Désactivé</span>
+                    {% else %}
+                        <span class="badge bg-info">Période d'essai</span>
+                    {% endif %}
+                </td>
+                <td>{{ statut.dateChangement | date('d/m/Y à H:i') }}</td>
+            </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2" class="text-center">Aucun historique</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('admin_utilisateurs') }}" class="btn btn-secondary">
+        Retour à la liste
+    </a>
+</div>
+{% endblock %}

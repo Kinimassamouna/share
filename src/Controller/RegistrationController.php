@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Entity\StatutUtilisateur;
 use App\Form\RegistrationFormType;
 use App\Security\AppCustomAuthenticator;
 use Doctrine\ORM\EntityManagerInterface;
@@ -29,8 +30,16 @@ class RegistrationController extends AbstractController
             // encode the plain password
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
             $user->setRoles(['ROLE_USER']);
+            $user->setStatutActuel('periode_essai'); //statut
+
+            // On crée le statut initial "période d'essai"
+            $statut = new StatutUtilisateur();
+            $statut->setUtilisateur($user);
+            $statut->setStatut('periode_essai');
+            $statut->setDateChangement(new \DateTime());
 
             $entityManager->persist($user);
+            $entityManager->persist($statut); //statut
             $entityManager->flush();
 
             // do anything else you need here, like send an email
